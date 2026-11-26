@@ -1,0 +1,109 @@
+{
+  "fit_mothers": 4194304,
+  "fit_seed": 967193,
+  "test_mothers": 16777216,
+  "test_seed": 967229,
+  "pseudocount_per_output_class_per_fitted_row": 0.5,
+  "input_ablation": "Remove j2; keep r1, r2 and j1. Full and coarse rules use the same first-stage mothers.",
+  "evaluation": "One canonical label per mother per task. Paired standard errors condition on the two fitted rules.",
+  "tasks": {
+    "q1": {
+      "fit_full_top1_by_j1_j2": [
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          3,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "fit_coarse_top1_by_j1": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "fit_full_matches_released_all_cells": true,
+      "test_mothers": 16777216,
+      "mothers_with_different_top1": 4447201,
+      "coarse_correct": 8106451,
+      "full_correct": 10169022,
+      "corrected_by_full": 3059992,
+      "new_errors_by_full": 997421,
+      "accuracy_coarse": 0.4831821322441101,
+      "accuracy_full": 0.6061209440231323,
+      "accuracy_gain_full_minus_coarse": 0.12293881177902222,
+      "accuracy_gain_paired_se": 0.0001162495839317577,
+      "nll_coarse_nats": 1.0418439668177546,
+      "nll_full_nats": 0.9069795263808015,
+      "nll_gain_coarse_minus_full_nats": 0.13486444043695325,
+      "nll_gain_paired_se_nats": 0.0001144629138195786
+    },
+    "q3": {
+      "fit_full_top1_by_j1_j2": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "fit_coarse_top1_by_j1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fit_full_matches_released_all_cells": true,
+      "test_mothers": 16777216,
+      "mothers_with_different_top1": 0,
+      "coarse_correct": 10636394,
+      "full_correct": 10636394,
+      "corrected_by_full": 0,
+      "new_errors_by_full": 0,
+      "accuracy_coarse": 0.6339784860610962,
+      "accuracy_full": 0.6339784860610962,
+      "accuracy_gain_full_minus_coarse": 0.0,
+      "accuracy_gain_paired_se": 0.0,
+      "nll_coarse_nats": 0.9536582204427363,
+      "nll_full_nats": 0.9536504091288331,
+      "nll_gain_coarse_minus_full_nats": 7.81131390310295e-06,
+      "nll_gain_paired_se_nats": 1.5329397490624802e-06
+    }
+  }
+}

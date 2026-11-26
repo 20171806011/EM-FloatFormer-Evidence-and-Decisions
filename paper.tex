@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={When Does Radio Evidence Change a Decision?},pdfauthor={EM-FloatFormer Project}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\tabcolsep}{6pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\acc}{\operatorname{Acc}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\src}[3]{\href{https://github.com/20171806011/EM-FloatFormer/blob/#1/#2}{#3}}
+\title{\bfseries When Does Radio Evidence Change a Decision?\\[0.3em]
+\large A two-bit ablation and a source-uncertainty threshold for QPSK receivers}
+\author{EM-FloatFormer Project}
+\date{Research preprint \quad $\cdot$ \quad 26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which bits of a stored radio waveform matter to the different questions asked after acquisition? We remove two bits from a frozen eight-bit QPSK representation and refit both the full and reduced readouts. On 16,777,216 held-out simulated records, restoring the two bits increases accuracy for the relative symbol by 12.294 percentage points. For the sector of a future repeat, both readouts make the same decision on every record. We give a finite-cell criterion that explains this difference and an exactly enumerable model of a late reading whose origin may be a fresh acquisition, a literal copy, or an unrelated reference. In the chosen model every positive fresh fraction improves the optimal logarithmic score, yet accuracy stays at 70\% until the fraction exceeds $9/16$. Finally, a reanalysis of 331,200 symbols from indoor radio recordings finds that two receivers reporting identical held-out channel estimates differ by 641 net symbol errors. Three nominal 0 dB sessions account for 598 of them. These results quantify the value of evidence for a specified question, readout and loss.
+\end{abstract}
+
+\section{One cache, several questions}
+A receiver stores two short windows before anyone asks a question. Later it may have to infer the difference between the transmitted symbols, recover the first symbol after a pilot arrives, or predict the sector of a noisy repeat. Each task has four possible answers. The receiver can assign a better probability to those answers without changing which answer it selects. It can also improve by making better use of data already in memory. These mechanisms require different controls.
+
+The EM-FloatFormer project began with learned and classical OFDM receivers. In an early five-seed test on a 32-tone link, removing an absolute delay coordinate and adding a 10\% retention floor reduced bit error on an unfamiliar three-path profile from 12.291\% to 6.549\%. A fixed hard-threshold receiver reached 4.919\% on the same profile. The active taps lay at delays 0, 4 and 11. On the training profile, the ordering by channel mean-square error could even reverse the ordering by bit error \cite{p3}. This experience motivates asking which information is needed for a particular decision. Classical pilot estimators and learned OFDM detectors provide the wider receiver context \cite{coleri,ye}.
+
+Two subsequent diagnostics sharpened the question. In P7, revealing four probe pilots moved bit probabilities 5.52 times farther in the top disagreement decile than in the bottom half, yet saved only two code blocks on net. In P12, correcting both repeated anchor scoring and the geometry used for reference selection increased errors from 124 to 133 in a paired diagnostic of 252 blocks. Because both changes were applied together, the observed increase cannot be assigned to either change alone \cite{p7p12}.
+
+We study three interventions at different scales. We derive a decision threshold for a four-state observation with hidden origin. We then apply a new, within-record two-bit ablation to existing simulation counts, fitting both readouts on the same batch and scoring them on an independent batch. Finally, we regroup previously released receiver errors by measured session to locate the effect on real QPSK signals. Each comparison has its own observation budget and sampling unit. The numerical effect sizes answer different questions.
+
+\section{What information changes a decision?}
+Let $T$ be a finite target, let $C$ be the retained information and let $J$ be additional evidence. Write $p_k=\Prob(T=k\mid C)$, $q_k=\Prob(T=k\mid C,J)$, and choose any coarse Bayes decision $d(C)\in\arg\max_k p_k$. For the true probability laws the decrease in expected negative log likelihood (NLL), using natural logarithms, is
+\begin{equation}
+  H(T\mid C)-H(T\mid C,J)=\E\!\left[\KL(q\Vert p)\right]=I(T;J\mid C).
+  \label{eq:log}
+\end{equation}
+This is the conditional information identity \cite{cover}. It is strictly positive exactly when the posterior changes on a set of positive probability. The corresponding increase in Bayes top-one accuracy is
+\begin{equation}
+  \acc(C,J)-\acc(C)
+  =\E\!\left[\max_k q_k - q_{d(C)}\right].
+  \label{eq:acc}
+\end{equation}
+Indeed $\E[q_{d(C)}\mid C]=p_{d(C)}$. The summand is nonnegative, so the gain is strictly positive exactly when the old decision is strictly suboptimal on a positive-mass set. Both identities concern expected losses under the specified observation law. Strict propriety of the logarithmic score is classical \cite{gneiting}.
+
+\textbf{A finite-cell test.} Within a coarse cell, collect the maximizers for each positive-mass fine cell. Merging preserves Bayes accuracy exactly when those sets have a common member, for every positive-mass coarse cell. To see this, sum the fine joint masses for each class and compare the maximum of those sums with the sum of the fine maxima. Equality requires a maximizing coarse label that reaches every fine maximum. Thus two incompatible unique maxima in the same coarse cell suffice for a strict loss. This criterion can be applied directly to a released decision table. It requires no calibrated numerical probabilities if the maximizing classes are known.
+
+For a fitted readout $\hat q$, expected NLL on the fine input is $H(T\mid C,J)+\E\KL(q\Vert\hat q)$. The coarse readout has its own estimation error. A difference between two fitted NLLs therefore includes the difference of those errors. We keep that distinction when evaluating the released counts.
+
+\section{An exact threshold for a late reading of hidden origin}
+Consider $\Theta$ uniform on $\{0,1,2,3\}$. The first reading $Y$ equals $\Theta$ with probability $a$, with probability $b=(1-a)/3$ for each wrong label. Independently of $(\Theta,Y)$, draw the origin $S$ of a later reading $Z$. With probability $d$ it copies $Y$ exactly. With probability $u$ it is an independent uniform label. With probability $f$ it is a new reading, conditionally independent of $Y$ given $\Theta$, correct with probability $c$ and with error probability $e=(1-c)/3$ for each wrong label. Here $d+u+f=1$ and $1/4<a<c<1$. The receiver knows these parameters but the origin is hidden. The four labels model decisions after quantization. The channel probabilities in this example are design parameters.
+
+\textbf{Proposition.} Writing $[x]_+=\max(x,0)$ and $t=u/4$, the optimal hidden-origin accuracy is
+\begin{equation}
+  A_{\rm hidden}=a+3\big[b(fc+t)-a(fe+t)\big]_+ .
+  \label{eq:hinge}
+\end{equation}
+Fix $d<1$ and vary $f\in[0,1-d]$. The decision on conflicting readings strictly favors $Z$ precisely above
+\begin{equation}
+ f_*=\frac{(a-b)(1-d)}{4(bc-ae)+(a-b)} .
+\end{equation}
+The gain in optimal log score is positive for every $f>0$. Revealing $S$ gives accuracy $A_{\rm known}=a+f(c-a)$.
+
+\textit{Proof.} Given $Y=y$, the joint masses of a target label and a conflicting reading $z$ are $a(fe+t)$ for target $y$, $b(fc+t)$ for target $z$, and $b(fe+t)$ for each remaining target. Neither of the two remaining target labels can beat $y$. An agreement always favors $y$. For each $y$ there are three possible conflicts, hence summing their gains over the rule which always selects $y$ gives (\ref{eq:hinge}). Substituting $u=1-d-f$ and solving the strict inequality gives $f_*$. The quantity $bc-ae=(c-a)/3$ is positive. At equality either conflicting label is optimal. Retaining $y$ preserves the original decisions. Given the same $y$, the probability of seeing a particular $z\ne y$ differs by $f(c-e)$ according to whether the target is $z$ or a third label. Both target hypotheses have positive probability, so (\ref{eq:log}) is strictly positive for $f>0$. With $S$ observed, one retains $y$ for copies and unrelated references, and selects $z$ for fresh readings since $c>a$. Averaging gives the stated accuracy. \hfill$\square$
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/origin.pdf}
+\caption{Exact Bayes accuracy and expected log loss as the fresh fraction varies. The copy fraction is fixed at $1/4$ and the remaining mass $3/4-f$ is unrelated. Observing the origin gives the receiver a different information budget.}
+\label{fig:origin}
+\end{figure}
+
+For $a=.70$, $c=.85$, and $d=.25$, the conflict margin is $f/5-9/80$ and $f_*=9/16$. At this threshold the optimal NLL has decreased from $0.940448$ to $0.765407$ nats while accuracy remains 70\%. At $f=5/8$ accuracy reaches 73.75\%. With $f=0$, treating every late reading as fresh gives NLL $1.545262$, compared with the correct $0.940448$. Enumerating all 64 triples $(\Theta,Y,Z)$ gives these numbers without sampling error. Figure~\ref{fig:origin} also shows the cost of hiding origin labels. This threshold belongs to this discrete channel. The fraction $f$ has not been estimated for the waveform or indoor datasets.
+
+\section{Removing two bits from a frozen waveform cache}
+\textbf{Generator and tasks.} The upstream s17 encoder maps each window of three noisy complex samples to a four-bit index $z_i=4r_i+j_i$. The quadrant $r_i$ and the within-quadrant index $j_i$ each take four values. In the fixed simulator two independent uniform QPSK symbols have initial apparent labels $U,V$ under a common carrier quarter-turn. Two successive gaps of two steps introduce independent Gaussian phase increments with mean $0.70$ rad and variance $0.02$ rad$^2$. Each of three complex samples in a window has noiseless magnitude $1/\sqrt{3}$ and independent circular Gaussian noise, with the complex noise variance given by the inverse linear SNR at 2 dB. The third window repeats the first transmitted symbol. We observe only the first two codes. Q1 asks for $(V-U)\bmod 4$. Q3 asks for the sector of the \emph{noisy} third-window sum. The public offset is $+0.35$ rad/step and the diffusion coefficient is $0.10$ rad per square-root step \cite{stageD}.
+
+Quarter-turn equivariance gives a compact evaluation. Subtract $r_2-r_1$ from the Q1 target or $r_1$ from the Q3 target, modulo four. The resulting canonical label $K$ has a distribution indexed by $(j_1,j_2)$ alone. Both readouts restore the sector offset when giving a physical answer. The reduced input retains $(r_1,j_1,r_2)$, so removing $j_2$ costs exactly two bits and preserves the second-window quadrant. Each original record contributes one label per question.
+
+\textbf{Fit and evaluation.} From the upstream count release we use 4,194,304 independent simulated records (seed 967193) to fit the tables and 16,777,216 independent records from another seed (967229) to score them. The source generated the two batches for its own decision-certificate study. Our ablation is retrospective. For a full row $s=(j_1,j_2)$ and label $k$ we fit $(n_{sk}+1/2)/(n_s+2)$. For a coarse row we first sum raw counts over all four $j_2$ values and apply the same half-count per class once. Each table chooses its own most frequent class. On the test counts we accumulate a paired per-record difference for the accuracy indicator or log score. For differences $x_i$ the reported standard error is $\sqrt{\sum_i(x_i-\bar x)^2/[N(N-1)]}$ conditional on the fitted tables. Rotational copies never enter $N$.
+
+\begin{table}[htbp]
+\centering
+\caption{Held-out effect of retaining $j_2$. Gains use full minus coarse for accuracy and coarse minus full for NLL. Parentheses in gain columns give paired standard errors.}
+\label{tab:cache}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Task & 6-bit accuracy & 8-bit accuracy & Gain (points) & NLL gain (nats)\\
+\midrule
+Relative symbol (Q1) & 48.3182\% & 60.6121\% & 12.2939 (.0116) & .134864 (.000114)\\
+Repeat sector (Q3) & 63.3978\% & 63.3978\% & 0 (0) & .00000781 (.00000153)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Q1 the two readouts disagree on 4,447,201 test records. Of these, the full table corrects 3,059,992 errors, introduces 997,421 and changes one wrong answer into another on the remaining 389,788. Net correct answers rise from 8,106,451 to 10,169,022. For Q3 both tables give identical labels and both get 10,636,394 right. The canonical full-table decisions are
+\begin{equation}
+ D_{\rm Q1} =
+ \begin{pmatrix}0&0&0&3\\0&0&0&3\\3&3&0&3\\0&0&0&3\end{pmatrix},
+ \qquad (D_{\rm Q3})_{j_1,j_2}=1\quad\text{for all }j_1,j_2 .
+\end{equation}
+Each Q1 row contains two distinct winners. If the released class maxima are correct, the finite-cell criterion makes the population accuracy loss from erasing $j_2$ strictly positive. The constant canonical Q3 winner yields the physical decision $(r_1+1)\bmod4$ using only the first quadrant. The upstream global test of all 96 prespecified fine-cell inequalities reports $p=8.54\times10^{-11}$ at level $.005$ \cite{stageD}. That test supports the fine-cell class identities under this fixed simulator. Our ablation reuses its counts. The small Q3 NLL advantage is a held-out score difference between fitted tables. A common top class alone gives no equality of the four probabilities.
+
+\section{Buying a new pilot versus rereading existing data}
+The preceding comparison changed the number of \emph{retained} bits. Two upstream experiments also permit comparisons with fixed bits or additional physical samples. On 131,072 simulated records, retaining the same eight-bit s17 input and replacing the legacy decoder with a cell-likelihood decoder raised Q1 accuracy from 50.2304\% to 60.6079\% (paired SE of the gain 0.1406 points). The two decoders made identical Q3 decisions, at 63.6215\% accuracy \cite{stageB}. This comparison changes the readout alone. Its baseline and evaluation batch differ from Table~\ref{tab:cache}.
+
+For a separate question, Q2, the receiver must recover the \emph{first transmitted symbol}. The frozen simulator supplied a first valid late pilot, or two distinct pilots at the same physical time, outside the eight-bit data cache. The two acquisitions share a latent carrier phase $\phi$ and have independent noises given that phase. Thus their conditional likelihoods multiply \emph{inside} the phase integral. A second copy of the same acquisition contributes no second likelihood factor. An independent-channel reference, drawn independently of the target and existing observations, cancels from the posterior. Acquisition identifiers and validity are supplied to this readout, whereas the example in Section 3 hides the origin.
+
+On 262,144 paired simulated records, changing only the readout with one pilot moved Q2 accuracy from 64.6915\% to 64.6854\%. Revealing the second fresh pilot to the latter readout raised its accuracy to 73.2491\%. It corrected 33,335 errors and introduced 10,886, a net 8.5636 points (paired SE 0.0785). NLL fell from $0.849353$ to $0.681038$ nats. Published control checks on 1,024 simulated records found that an appended literal copy left the one-pilot posterior unchanged and an unrelated reference alone reproduced the no-pilot posterior \cite{stageA}. These are cited prior runs. Only the finite-state enumeration and the analyses of released counts in this paper were executed for this study.
+
+\section{Where a decoder changes errors on measured radio}
+We used the project's public per-packet outputs for the CTTC indoor measurements \cite{cttcdata,cttcstudy}. They span three frequencies (433, 708 and 2,450 MHz) and three nominal SNR levels (0, 10 and 20 dB). Each session supplies 160 held-out packets of 230 QPSK payload symbols, giving 1,440 packets in total. These are recorded indoor signals. The cache and hidden-origin interventions above were performed in their respective synthetic models.
+
+The three receivers share 12 physical candidate hypotheses and an initial pilot-based weighting. B1 selects one candidate. B2 forms a posterior channel mean with total variance and uses a plug-in demodulator. B3 reports the same channel estimate as B2 and uses a packet-level mixture decoder, which permits other payload positions to reweight the candidates for each held-out symbol. The upstream study fixed the packet-likelihood temperature on development data. Both methods receive the same packet and apply different decoding operations. This is an empirical comparison of implemented algorithms.
+
+\begin{table}[htbp]
+\centering
+\caption{Indoor measurements. The denominator for each SER is 331,200 symbols. The last column is mean packet-level held-out reference channel NMSE.}
+\label{tab:cttc}
+\begin{tabular}{lrrr}
+\toprule Receiver & Symbol errors & SER & Ref.\ NMSE\\
+\midrule
+B1: single candidate & 32,951 & 9.94897\% & .08008\\
+B2: mean and plug-in & 32,828 & 9.91184\% & .07041\\
+B3: packet mixture & 32,187 & 9.71830\% & .07041\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B2 and B3 have equal released reference NMSE on every packet. B3 makes fewer symbol errors in 295 packets, the same number in 971 and more in 174. Its net gain is 641 fewer errors, or 0.19354 percentage points of SER. Grouping paired error counts by session gives the following decomposition. Positive entries favor B3.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule Nominal SNR & 433 MHz & 708 MHz & 2,450 MHz & Net errors avoided\\
+\midrule
+0 dB  & 336 & 83 & 179 & 598\\
+10 dB & 6 & 7 & 31 & 44\\
+20 dB & $-1$ & 0 & 0 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each SNR row contains 110,400 symbols. The nominal 0 dB sessions account for $598/641=93.3\%$ of the net gain. At the session level there are six improvements, two ties and one reversal. Enumerating all $2^9$ sign assignments for the nine paired session differences yields two-sided $p=.03125$ under sign exchangeability. The upstream cluster bootstrap over 72 temporal clusters gives a 95\% interval of $[0.1111,\,0.2829]$ percentage points for the overall SER gain \cite{cttcstudy}. The SNR breakdown is descriptive. Nine sessions in one laboratory do not establish a trend across radios or deployment sites.
+
+\section{Discussion}
+Keeping both bits of $j_2$ is worth 12.29 accuracy points for the relative-symbol question in one fixed waveform condition. The same bits can be dropped for the tested repeat-sector decision because its canonical winner is constant. A cache shared by several future questions must therefore be assessed against the set of questions and the intended loss. The threshold example adds a complementary observation: for an entire interval of acquisition mixtures, a better probability forecast cannot improve the hard decision even with an exact readout.
+
+The recording study identifies a different limitation of an intermediate metric. Two algorithms can emit the same channel estimate and then incur different symbol errors by using their candidate distributions differently. Its measured SNR breakdown cannot identify the origin fraction of Section 3 or validate the optimum of the simulated cache. The cache analysis covers a single frozen encoder, known positive frequency offset, and a single noise and timing condition. The paper supplies no multi-device test or architecture ranking. Unknown offsets, variable pilot reliability and other encoders are separate empirical questions.
+
+\paragraph{Reproducibility.} The \href{https://github.com/20171806011/EM-FloatFormer-Evidence-and-Decisions}{paper repository} contains the manuscript, the exact enumerator, the two reduced empirical tables and the analysis scripts. The three numerical analyses use the Python standard library. Each empirical extract points to the upstream commit and file from which it was built. The full waveform simulations, receiver training and measured-signal front end were run by the source project and can be traced separately through the releases below.
+
+\begin{thebibliography}{10}\small
+\bibitem{coleri} S. Coleri, M. Ergen, A. Puri and A. Bahai. Channel estimation techniques based on pilot arrangement in OFDM systems. \emph{IEEE Trans.\ Broadcasting}, 48(3), 223--229, 2002. \href{https://doi.org/10.1109/TBC.2002.804034}{doi:10.1109/TBC.2002.804034}.
+\bibitem{ye} H. Ye, G. Y. Li and B.-H. Juang. Power of deep learning for channel estimation and signal detection in OFDM systems. \emph{IEEE Wireless Communications Letters}, 7(1), 114--117, 2018. \href{https://doi.org/10.1109/LWC.2017.2757490}{doi:10.1109/LWC.2017.2757490}.
+\bibitem{cover} T. M. Cover and J. A. Thomas. \emph{Elements of Information Theory}, 2nd ed., ch.~2. Wiley, 2006. \href{https://doi.org/10.1002/047174882X}{doi:10.1002/047174882X}.
+\bibitem{gneiting} T. Gneiting and A. E. Raftery. Strictly proper scoring rules, prediction, and estimation. \emph{JASA}, 102(477), 359--378, 2007. \href{https://doi.org/10.1198/016214506000001437}{doi:10.1198/016214506000001437}.
+\bibitem{p3} EM-FloatFormer Project. P3-A2 positional-shortcut and residual-floor factorial ablation. \src{9ea6328127e8bf0ea7112b01e87f4bee8ee85663}{P3_A_MECHANISM_REPORT.md}{Report and experiment design}, 2026.
+\bibitem{p7p12} EM-FloatFormer Project. \src{4dab1ac9ee15b4f1a7f78ae05486c55a2dc3bd72}{p7/P7_REPORT.md}{P7 multi-hypothesis routing, C5 pilot reveal}. \src{655de6aa42a08fe73e4f67f7060fb667d95518f1}{p12/P12_CONSISTENCY_FIX.md}{P12 consistency correction and paired diagnostic}, 2026.
+\bibitem{stageB} EM-FloatFormer Project. Stage 3B, A. \src{cbf3d2c03f773731fdf1b0d695a63ec57cb62ca0}{research/stage3b_math/A/results.json}{Frozen readout results, s17, independent forward sample}, 2026.
+\bibitem{stageD} EM-FloatFormer Project. Stage 3C, D. \src{bbc76e3813a24840b9821c59cb8047cb85652575}{research/stage3c/D/D_certificate.md}{Sampling scheme and joint decision test}.
+ \src{bbc76e3813a24840b9821c59cb8047cb85652575}{research/stage3c/D/results.json}{Integer counts for the two independent batches}, 2026.
+\bibitem{stageA} EM-FloatFormer Project. Stage 3C, A. \src{bbc76e3813a24840b9821c59cb8047cb85652575}{research/stage3c/A/Q2.md}{Late-pilot generator, matched readouts and results}.
+ \src{b13a1bec3eb1e490bb24e5f7f1349cc3185499c1}{research/stage3c/work_results/A/results.json}{Independent implementation and controls}, 2026.
+\bibitem{cttcdata} A. Pastore and A. Ghani. Datasets of Indoor Wireless Channel Measurements for Machine Learning Applications. CTTC, Zenodo, 2021. \href{https://doi.org/10.5281/zenodo.4895133}{doi:10.5281/zenodo.4895133}.
+\bibitem{cttcstudy} EM-FloatFormer Project. CTTC indoor QPSK receiver evaluation. \src{1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77}{research/realdata_cttc_qpsk/REPORT.md}{Design, metrics and cluster inference}.
+ \src{1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77}{research/realdata_cttc_qpsk/results/per_packet_test_original.csv}{Packet-level test outputs}, 2026.
+\end{thebibliography}
+\end{document}

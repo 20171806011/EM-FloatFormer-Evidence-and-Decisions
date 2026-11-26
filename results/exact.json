@@ -1,0 +1,269 @@
+{
+  "parameters": {
+    "states": 4,
+    "prior": "uniform",
+    "first_correct": "7/10",
+    "fresh_correct": "17/20",
+    "copy_probability": "1/4"
+  },
+  "method": "Exact rational enumeration of all 64 (truth,first,second) states per mixture; natural logs evaluated in float64.",
+  "threshold_fresh_exact_fraction": "9/16",
+  "rows": [
+    {
+      "source_probabilities": {
+        "copy": 0.25,
+        "unrelated": 0.75,
+        "fresh": 0.0
+      },
+      "conflict_margin_before_uniform_prior": -0.1125,
+      "first_only": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "hidden_source_bayes": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "observed_source_bayes": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "always_assume_fresh": {
+        "top1_accuracy": 0.3625,
+        "log_loss_nats": 1.545261568149,
+        "brier_sum_over_four_classes": 0.805429602337
+      },
+      "bayes_top1_gain_exact_fraction": "0",
+      "bayes_log_gain_nats": 0.0,
+      "bayes_brier_gain": 0.0,
+      "excess_assume_fresh_log_risk_nats": 0.604813579493
+    },
+    {
+      "source_probabilities": {
+        "copy": 0.25,
+        "unrelated": 0.625,
+        "fresh": 0.125
+      },
+      "conflict_margin_before_uniform_prior": -0.0875,
+      "first_only": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "hidden_source_bayes": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.931343746278,
+        "brier_sum_over_four_classes": 0.476485694976
+      },
+      "observed_source_bayes": {
+        "top1_accuracy": 0.71875,
+        "log_loss_nats": 0.876734745115,
+        "brier_sum_over_four_classes": 0.447919293821
+      },
+      "always_assume_fresh": {
+        "top1_accuracy": 0.4375,
+        "log_loss_nats": 1.402337170147,
+        "brier_sum_over_four_classes": 0.723324550091
+      },
+      "bayes_top1_gain_exact_fraction": "0",
+      "bayes_log_gain_nats": 0.009104242377,
+      "bayes_brier_gain": 0.003514305024,
+      "excess_assume_fresh_log_risk_nats": 0.470993423868
+    },
+    {
+      "source_probabilities": {
+        "copy": 0.25,
+        "unrelated": 0.5,
+        "fresh": 0.25
+      },
+      "conflict_margin_before_uniform_prior": -0.0625,
+      "first_only": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "hidden_source_bayes": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.905250083416,
+        "brier_sum_over_four_classes": 0.46548408937
+      },
+      "observed_source_bayes": {
+        "top1_accuracy": 0.7375,
+        "log_loss_nats": 0.813021501574,
+        "brier_sum_over_four_classes": 0.415838587642
+      },
+      "always_assume_fresh": {
+        "top1_accuracy": 0.5125,
+        "log_loss_nats": 1.259412772144,
+        "brier_sum_over_four_classes": 0.641219497844
+      },
+      "bayes_top1_gain_exact_fraction": "0",
+      "bayes_log_gain_nats": 0.035197905239,
+      "bayes_brier_gain": 0.01451591063,
+      "excess_assume_fresh_log_risk_nats": 0.354162688729
+    },
+    {
+      "source_probabilities": {
+        "copy": 0.25,
+        "unrelated": 0.375,
+        "fresh": 0.375
+      },
+      "conflict_margin_before_uniform_prior": -0.0375,
+      "first_only": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "hidden_source_bayes": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.862704267737,
+        "brier_sum_over_four_classes": 0.445745805562
+      },
+      "observed_source_bayes": {
+        "top1_accuracy": 0.75625,
+        "log_loss_nats": 0.749308258033,
+        "brier_sum_over_four_classes": 0.383757881463
+      },
+      "always_assume_fresh": {
+        "top1_accuracy": 0.5875,
+        "log_loss_nats": 1.116488374142,
+        "brier_sum_over_four_classes": 0.559114445598
+      },
+      "bayes_top1_gain_exact_fraction": "0",
+      "bayes_log_gain_nats": 0.077743720918,
+      "bayes_brier_gain": 0.034254194438,
+      "excess_assume_fresh_log_risk_nats": 0.253784106405
+    },
+    {
+      "source_probabilities": {
+        "copy": 0.25,
+        "unrelated": 0.25,
+        "fresh": 0.5
+      },
+      "conflict_margin_before_uniform_prior": -0.0125,
+      "first_only": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "hidden_source_bayes": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.802731327046,
+        "brier_sum_over_four_classes": 0.415070254823
+      },
+      "observed_source_bayes": {
+        "top1_accuracy": 0.775,
+        "log_loss_nats": 0.685595014492,
+        "brier_sum_over_four_classes": 0.351677175284
+      },
+      "always_assume_fresh": {
+        "top1_accuracy": 0.6625,
+        "log_loss_nats": 0.97356397614,
+        "brier_sum_over_four_classes": 0.477009393352
+      },
+      "bayes_top1_gain_exact_fraction": "0",
+      "bayes_log_gain_nats": 0.137716661609,
+      "bayes_brier_gain": 0.064929745177,
+      "excess_assume_fresh_log_risk_nats": 0.170832649094
+    },
+    {
+      "source_probabilities": {
+        "copy": 0.25,
+        "unrelated": 0.1875,
+        "fresh": 0.5625
+      },
+      "conflict_margin_before_uniform_prior": 0.0,
+      "first_only": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "hidden_source_bayes": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.765406930873,
+        "brier_sum_over_four_classes": 0.3945703125
+      },
+      "observed_source_bayes": {
+        "top1_accuracy": 0.784375,
+        "log_loss_nats": 0.653738392722,
+        "brier_sum_over_four_classes": 0.335636822194
+      },
+      "always_assume_fresh": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.902101777139,
+        "brier_sum_over_four_classes": 0.435956867229
+      },
+      "bayes_top1_gain_exact_fraction": "0",
+      "bayes_log_gain_nats": 0.175041057783,
+      "bayes_brier_gain": 0.0854296875,
+      "excess_assume_fresh_log_risk_nats": 0.136694846266
+    },
+    {
+      "source_probabilities": {
+        "copy": 0.25,
+        "unrelated": 0.125,
+        "fresh": 0.625
+      },
+      "conflict_margin_before_uniform_prior": 0.0125,
+      "first_only": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "hidden_source_bayes": {
+        "top1_accuracy": 0.7375,
+        "log_loss_nats": 0.722410365028,
+        "brier_sum_over_four_classes": 0.369811320755
+      },
+      "observed_source_bayes": {
+        "top1_accuracy": 0.79375,
+        "log_loss_nats": 0.621881770951,
+        "brier_sum_over_four_classes": 0.319596469105
+      },
+      "always_assume_fresh": {
+        "top1_accuracy": 0.7375,
+        "log_loss_nats": 0.830639578138,
+        "brier_sum_over_four_classes": 0.394904341106
+      },
+      "bayes_top1_gain_exact_fraction": "3/80",
+      "bayes_log_gain_nats": 0.218037623627,
+      "bayes_brier_gain": 0.110188679245,
+      "excess_assume_fresh_log_risk_nats": 0.10822921311
+    },
+    {
+      "source_probabilities": {
+        "copy": 0.25,
+        "unrelated": 0.0,
+        "fresh": 0.75
+      },
+      "conflict_margin_before_uniform_prior": 0.0375,
+      "first_only": {
+        "top1_accuracy": 0.7,
+        "log_loss_nats": 0.940447988655,
+        "brier_sum_over_four_classes": 0.48
+      },
+      "hidden_source_bayes": {
+        "top1_accuracy": 0.8125,
+        "log_loss_nats": 0.614933141575,
+        "brier_sum_over_four_classes": 0.303865180756
+      },
+      "observed_source_bayes": {
+        "top1_accuracy": 0.8125,
+        "log_loss_nats": 0.558168527411,
+        "brier_sum_over_four_classes": 0.287515762926
+      },
+      "always_assume_fresh": {
+        "top1_accuracy": 0.8125,
+        "log_loss_nats": 0.687715180136,
+        "brier_sum_over_four_classes": 0.312799288859
+      },
+      "bayes_top1_gain_exact_fraction": "9/80",
+      "bayes_log_gain_nats": 0.325514847081,
+      "bayes_brier_gain": 0.176134819244,
+      "excess_assume_fresh_log_risk_nats": 0.072782038561
+    }
+  ]
+}

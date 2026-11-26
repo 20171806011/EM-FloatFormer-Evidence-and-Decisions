@@ -1,0 +1,179 @@
+{
+  "source": {
+    "study": "CTTC indoor QPSK, original measured waveform track",
+    "capture_dataset_doi": "https://doi.org/10.5281/zenodo.4895133",
+    "repository": "https://github.com/20171806011/EM-FloatFormer",
+    "commit": "1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77",
+    "packet_csv_git_blob_sha1": "ff576d61358aa01884b5e0e7a682ac5c5128026c",
+    "packet_csv_path": "research/realdata_cttc_qpsk/results/per_packet_test_original.csv",
+    "packet_csv_url": "https://github.com/20171806011/EM-FloatFormer/blob/1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77/research/realdata_cttc_qpsk/results/per_packet_test_original.csv",
+    "raw_packet_csv_url": "https://raw.githubusercontent.com/20171806011/EM-FloatFormer/1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77/research/realdata_cttc_qpsk/results/per_packet_test_original.csv",
+    "upstream_summary_url": "https://github.com/20171806011/EM-FloatFormer/blob/1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77/research/realdata_cttc_qpsk/results/full_results_summary.json",
+    "upstream_protocol_url": "https://github.com/20171806011/EM-FloatFormer/blob/1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77/research/realdata_cttc_qpsk/PROTOCOL.md"
+  },
+  "arms": {
+    "b1": "B1_hard_select",
+    "b2": "B2_linear_fusion_plugin",
+    "b3": "B3_mixture_likelihood"
+  },
+  "method": "Two-sided paired sign flip of equal-weight session mean SER differences. All 512 sign vectors include ties. Positive differences favor the candidate. NMSE means use the decimals printed in the published per-packet CSV.",
+  "overall": {
+    "packets": 1440,
+    "symbols": 331200,
+    "symbol_errors": {
+      "b1": 32951,
+      "b2": 32828,
+      "b3": 32187
+    },
+    "ser": {
+      "b1": 0.09948973429951691,
+      "b2": 0.0991183574879227,
+      "b3": 0.09718297101449275
+    },
+    "b2_errors_minus_b3_errors": 641,
+    "mean_packet_heldout_ref_nmse_from_published_csv": {
+      "b1": 0.08007546308333334,
+      "b2": 0.07041170506458333,
+      "b3": 0.07041170506458333
+    }
+  },
+  "by_nominal_snr_db": {
+    "0": {
+      "packets": 480,
+      "symbols": 110400,
+      "symbol_errors": {
+        "b1": 32277,
+        "b2": 32171,
+        "b3": 31573
+      },
+      "ser": {
+        "b1": 0.2923641304347826,
+        "b2": 0.2914039855072464,
+        "b3": 0.2859873188405797
+      },
+      "b2_errors_minus_b3_errors": 598,
+      "mean_packet_heldout_ref_nmse_from_published_csv": {
+        "b1": 0.20929217041666667,
+        "b2": 0.182497952125,
+        "b3": 0.182497952125
+      }
+    },
+    "10": {
+      "packets": 480,
+      "symbols": 110400,
+      "symbol_errors": {
+        "b1": 672,
+        "b2": 655,
+        "b3": 611
+      },
+      "ser": {
+        "b1": 0.00608695652173913,
+        "b2": 0.005932971014492754,
+        "b3": 0.005534420289855072
+      },
+      "b2_errors_minus_b3_errors": 44,
+      "mean_packet_heldout_ref_nmse_from_published_csv": {
+        "b1": 0.0276607243125,
+        "b2": 0.025569776541666665,
+        "b3": 0.025569776541666665
+      }
+    },
+    "20": {
+      "packets": 480,
+      "symbols": 110400,
+      "symbol_errors": {
+        "b1": 2,
+        "b2": 2,
+        "b3": 3
+      },
+      "ser": {
+        "b1": 1.8115942028985507e-05,
+        "b2": 1.8115942028985507e-05,
+        "b3": 2.7173913043478262e-05
+      },
+      "b2_errors_minus_b3_errors": -1,
+      "mean_packet_heldout_ref_nmse_from_published_csv": {
+        "b1": 0.0032734945208333335,
+        "b2": 0.0031673865270833335,
+        "b3": 0.0031673865270833335
+      }
+    }
+  },
+  "paired_sessions": {
+    "b2_vs_b1": {
+      "symbol_errors_prevented_by_candidate": {
+        "f2450_snr0_QPSK": 119,
+        "f2450_snr10_QPSK": 0,
+        "f2450_snr20_QPSK": 0,
+        "f433_snr0_QPSK": -24,
+        "f433_snr10_QPSK": 5,
+        "f433_snr20_QPSK": 0,
+        "f708_snr0_QPSK": 11,
+        "f708_snr10_QPSK": 12,
+        "f708_snr20_QPSK": 0
+      },
+      "net_symbol_errors_prevented": 123,
+      "ser_reduction_percentage_points": 0.03713768115942029,
+      "session_wins_ties_losses": [
+        4,
+        4,
+        1
+      ],
+      "sign_flips_at_least_as_extreme": 256,
+      "sign_flip_states": 512,
+      "exact_two_sided_sign_flip_p": 0.5
+    },
+    "b3_vs_b1": {
+      "symbol_errors_prevented_by_candidate": {
+        "f2450_snr0_QPSK": 298,
+        "f2450_snr10_QPSK": 31,
+        "f2450_snr20_QPSK": 0,
+        "f433_snr0_QPSK": 312,
+        "f433_snr10_QPSK": 11,
+        "f433_snr20_QPSK": -1,
+        "f708_snr0_QPSK": 94,
+        "f708_snr10_QPSK": 19,
+        "f708_snr20_QPSK": 0
+      },
+      "net_symbol_errors_prevented": 764,
+      "ser_reduction_percentage_points": 0.23067632850241546,
+      "session_wins_ties_losses": [
+        6,
+        2,
+        1
+      ],
+      "sign_flips_at_least_as_extreme": 16,
+      "sign_flip_states": 512,
+      "exact_two_sided_sign_flip_p": 0.03125
+    },
+    "b3_vs_b2": {
+      "symbol_errors_prevented_by_candidate": {
+        "f2450_snr0_QPSK": 179,
+        "f2450_snr10_QPSK": 31,
+        "f2450_snr20_QPSK": 0,
+        "f433_snr0_QPSK": 336,
+        "f433_snr10_QPSK": 6,
+        "f433_snr20_QPSK": -1,
+        "f708_snr0_QPSK": 83,
+        "f708_snr10_QPSK": 7,
+        "f708_snr20_QPSK": 0
+      },
+      "net_symbol_errors_prevented": 641,
+      "ser_reduction_percentage_points": 0.19353864734299517,
+      "session_wins_ties_losses": [
+        6,
+        2,
+        1
+      ],
+      "sign_flips_at_least_as_extreme": 16,
+      "sign_flip_states": 512,
+      "exact_two_sided_sign_flip_p": 0.03125
+    }
+  },
+  "b3_vs_b2_packet_counts": {
+    "fewer_errors": 295,
+    "equal_errors": 971,
+    "more_errors": 174,
+    "equal_ref_nmse": 1440
+  }
+}
